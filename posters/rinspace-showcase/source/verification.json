@@ -1,5 +1,11 @@
 {
-  "checkedAt": "2026-12-04T12:50:48.992235+00:00",
+  "checkedAt": "2026-12-04T13:40:51.235047+00:00",
+  "layout": {
+    "topLeft": "表世界",
+    "topRight": "里世界",
+    "bottomLeft": "在线编辑器",
+    "bottomRight": "PDF 阅读器"
+  },
   "trimMM": [
     420,
     594
@@ -15,13 +21,21 @@
     3840,
     1400
   ],
+  "agentDetailCropBox": [
+    2958,
+    726,
+    3840,
+    988
+  ],
+  "agentDetailMatchesOriginalPixels": true,
+  "originalLogoAndScreenshotsUnchanged": true,
   "qrDecodeCounts": {
     "preview": 2,
     "print150": 2,
     "print300QR": 2
   },
   "originalQQCodePreserved": true,
-  "realEditorCompileVerified": true,
+  "realEditorCompileEvidencePreserved": true,
   "examplePDFPages": 1,
-  "pdfSHA256": "ce6e9dc279fd5e26bcc01e99136311fd4397bea44d29bddda043675c4a58d2cc"
+  "pdfSHA256": "12067d96caded794a73ccfb74faa6bb04414e07bc2485af2c8486f839a09e3dc"
 }
