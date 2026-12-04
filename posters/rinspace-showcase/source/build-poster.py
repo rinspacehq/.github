@@ -32,18 +32,21 @@ qq = links_data['qqGroup']
 assert urlsplit(site).hostname == 'rinspace.com'
 assert urlsplit(qq).scheme == 'https' and urlsplit(qq).hostname == 'qm.qq.com'
 
-panels = [
-    ('表世界', '文章与书籍', 20, 132),
-    ('里世界', '分享与交流', 220, 132),
-    ('在线编辑器', '写作，与琳协作', 20, 344),
-    ('PDF 阅读器', '阅读，与琳对话', 264, 344),
+mobile_views = [
+    ('首页', 'outer-home-mobile.png', 20),
+    ('文章详情', 'outer-article-mobile.png', 119+1/3),
+    ('命名由来', 'inner-origin-mobile.png', 218+2/3),
+    ('对话与回应', 'inner-origin-replies-mobile.png', 318),
+]
+wide_views = [
+    ('在线编辑器', '写作，与琳协作', 'editor-with-lin.png', 256, 264, 380*700/1920),
+    ('PDF 阅读器', '阅读与批注', 'reader-workbench-wide.png', 416, 424, 380*510/1920),
 ]
 links = [('扫码体验','rinspace.com',site),('加入 QQ 群','群号 1060689666',qq)]
 brand='芥子环'
 slogan='一个环，两个世界。'
 value='写作 · 阅读 · 分享'
-agent_detail = '琳 · 修改正文并确认编译'
-characters=brand+'Rinspace'+slogan+value+''.join(''.join(row[:2]) for row in panels)+agent_detail+''.join(''.join(row[:2]) for row in links)
+characters=brand+'Rinspace'+slogan+value+'表世界里世界'+''.join(row[0] for row in mobile_views)+''.join(''.join(row[:2]) for row in wide_views)+''.join(''.join(row[:2]) for row in links)
 for role, family, weight in [('Display','NotoSerifSC',640),('Label','NotoSansSC',620),('Body','NotoSansSC',470)]:
     font_file = args.fonts / f'{family}.ttf'
     expected = {'NotoSerifSC':'050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9', 'NotoSansSC':'a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da'}[family]
@@ -86,18 +89,9 @@ def wording(label,left,baseline,size,face,color=ink,limit=None):
 def picture(picture_input,left,top,w,h,mask=None):
     poster.drawImage(picture_input,x(left),y(top+h),w*mm,h*mm,mask=mask)
 
-def product_screen(shot,left,top,w,h,crop_top=None,crop_box=None):
+def product_screen(shot,left,top,w,h):
     assert shot.is_file(),shot
     i=Image.open(shot).convert('RGB')
-    assert crop_top is None or crop_box is None
-    if crop_box is not None:
-        l,t,r,b=crop_box
-        assert 0<=l<r<=i.width and 0<=t<b<=i.height,shot
-        i=i.crop(crop_box)
-    if crop_top is not None:
-        crop_height=round(i.width*h/w)
-        assert crop_top+crop_height<=i.height,shot
-        i=i.crop((0,crop_top,i.width,crop_top+crop_height))
     assert abs(i.height/i.width-h/w)<0.016,(shot,i.size)
     poster.setFillColor(outline)
     poster.roundRect(x(left-1.1),y(top+h+1.1),(w+2.2)*mm,(h+2.2)*mm,6.0*mm,stroke=0,fill=1)
@@ -132,34 +126,28 @@ def qr(payload,left,top,side):
 poster.setFillColor(paper)
 poster.rect(0,0,*page,stroke=0,fill=1)
 poster.setFillColor(navy)
-poster.rect(0,y(520),page[0],(520-110)*mm,stroke=0,fill=1)
+poster.rect(0,y(534),page[0],(534-62)*mm,stroke=0,fill=1)
 
-picture(str(assets/'rinspace-mark.png'),21.4,16.8,20,20,mask='auto')
-wording(brand,46,31.7,9.5,'Display')
-wording('Rinspace',80,31.4,6.1,'Body',secondary)
-wording(slogan,24,73,36,'Display',limit=372)
-wording(value,25,98,8.4,'Body',secondary,limit=372)
-# Size each product view for the available area; the editor needs more width.
-poster.setStrokeColor(outline)
-poster.setLineWidth(0.3*mm)
-poster.line(x(20),y(328),x(400),y(328))
-for title,detail,left,baseline in panels:
-    wording(title,left,baseline,9.2,'Label',white,limit=180)
-    wording(detail,left,baseline+12,5.8,'Body',muted,limit=180)
+picture(str(assets/'rinspace-mark.png'),20,5,14,14,mask='auto')
+wording(brand,40,17,8,'Display')
+wording('Rinspace',69,16.6,5.2,'Body',secondary)
+wording(slogan,20,45,30,'Display',limit=380)
+wording(value,21,57,7,'Body',secondary,limit=380)
 
-product_screen(assets/'outer-community.png',20,155,180,180*935/1025,crop_box=(85,320,1110,1255))
-product_screen(assets/'inner-photo.png',220,155,180,180*985/1080,crop_box=(0,80,1080,1065))
-
-# Preserve the entire real workbench, then enlarge its actual conversation.
-product_screen(assets/'editor-with-lin.png',20,365,228,228*1400/3840)
-wording(agent_detail,20,463,5.6,'Body',muted,limit=228)
-agent_crop=(2980,835,3780,965)
-product_screen(assets/'editor-with-lin.png',20,471,228,228*130/800,crop_box=agent_crop)
-product_screen(assets/'reader-citation.png',264,365,136,136*1160/1179,crop_box=(0,1000,1179,2160))
+# Whole mobile viewports above, two full-width workbenches below. No crops.
+wording('表世界',20,77,8.5,'Label',white,limit=184)
+wording('里世界',218+2/3,77,8.5,'Label',white,limit=184)
+for label,filename,left in mobile_views:
+    wording(label,left,88,5.5,'Body',muted,limit=82)
+    product_screen(assets/filename,left,96,82,82*700/390)
+for title,detail,filename,baseline,top,h in wide_views:
+    wording(title,20,baseline,8.5,'Label',white,limit=78)
+    wording(detail,100,baseline,5.6,'Body',muted,limit=300)
+    product_screen(assets/filename,20,top,380,h)
 for left,(action,info,target) in zip((24,218),links):
-    qr(target,left,530,50)
-    wording(action,left+62,551,7.2,'Label')
-    wording(info,left+62,568,5.8,'Body',secondary)
+    qr(target,left,539,50)
+    wording(action,left+62,557,7.2,'Label')
+    wording(info,left+62,574,5.8,'Body',secondary)
 
 poster.showPage()
 poster.save()
