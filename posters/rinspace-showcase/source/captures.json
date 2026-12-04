@@ -1,25 +1,76 @@
 {
   "date": "2026-12-04",
-  "outerCommunity": {
-    "asset": "assets/outer-community.png",
-    "url": "https://rinspace.com/",
-    "viewportCSSPixels": [1120, 1020],
-    "deviceScaleFactor": 2,
-    "displayCropPixels": [85, 320, 1110, 1255]
-  },
-  "innerPost": {
-    "asset": "assets/inner-photo.png",
-    "displayCropPixels": [0, 80, 1080, 1065]
-  },
-  "editor": {
-    "asset": "assets/editor-with-lin.png",
-    "fullWorkbenchPreserved": true,
-    "agentResultCropPixels": [2980, 835, 3780, 965]
-  },
-  "reader": {
-    "asset": "assets/reader-citation.png",
-    "url": "https://rinspace.com/reader/pdf/publication/article/265",
-    "displayCropPixels": [0, 1000, 1179, 2160]
-  },
-  "processing": "Rectangular crops and proportional scaling of real screenshots; no UI text, controls, or replies are redrawn."
+  "layout": "four mobile viewports above, two full-width desktop viewports below",
+  "captures": [
+    {
+      "asset": "assets/outer-home-mobile.png",
+      "url": "https://rinspace.com/",
+      "viewportCSSPixels": [
+        390,
+        700
+      ],
+      "deviceScaleFactor": 2,
+      "scrollCSSPixels": 0,
+      "completeViewport": true
+    },
+    {
+      "asset": "assets/outer-article-mobile.png",
+      "url": "https://rinspace.com/a/265",
+      "viewportCSSPixels": [
+        390,
+        700
+      ],
+      "deviceScaleFactor": 2,
+      "scrollCSSPixels": 190,
+      "completeViewport": true
+    },
+    {
+      "asset": "assets/inner-origin-mobile.png",
+      "url": "https://rinspace.com/p/117394107088485621",
+      "viewportCSSPixels": [
+        390,
+        700
+      ],
+      "deviceScaleFactor": 2,
+      "scrollCSSPixels": 0,
+      "completeViewport": true
+    },
+    {
+      "asset": "assets/inner-origin-replies-mobile.png",
+      "url": "https://rinspace.com/p/117394107088485621",
+      "viewportCSSPixels": [
+        390,
+        700
+      ],
+      "deviceScaleFactor": 2,
+      "scrollCSSPixels": 310,
+      "completeViewport": true
+    },
+    {
+      "asset": "assets/editor-with-lin.png",
+      "title": "从一行公式开始",
+      "viewportCSSPixels": [
+        1920,
+        700
+      ],
+      "deviceScaleFactor": 2,
+      "completeViewport": true,
+      "realFileEditAndCompilationVerified": true
+    },
+    {
+      "asset": "assets/reader-workbench-wide.png",
+      "url": "https://rinspace.com/reader/pdf/publication/article/265",
+      "viewportCSSPixels": [
+        1920,
+        510
+      ],
+      "deviceScaleFactor": 2,
+      "completeViewport": true,
+      "viewMode": "two-page",
+      "zoomPercent": 100,
+      "navigation": "page thumbnails",
+      "scrollCSSPixels": 180
+    }
+  ],
+  "processing": "Complete screenshots, proportional scaling only. No cropped product details, UI redrawing or invented replies."
 }

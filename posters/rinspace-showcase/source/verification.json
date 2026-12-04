@@ -1,10 +1,16 @@
 {
-  "checkedAt": "2026-12-04T14:01:24.281789+00:00",
+  "checkedAt": "2026-12-04T14:29:37.915032+00:00",
   "layout": {
-    "topLeft": "表世界",
-    "topRight": "里世界",
-    "bottomLeft": "在线编辑器",
-    "bottomRight": "PDF 阅读器"
+    "top": [
+      "outer home, mobile",
+      "outer article, mobile",
+      "inner naming discussion, mobile",
+      "inner replies, mobile"
+    ],
+    "below": [
+      "editor, full width",
+      "PDF reader, full width"
+    ]
   },
   "trimMM": [
     420,
@@ -16,24 +22,64 @@
   ],
   "bleedMM": 3,
   "embeddedFonts": 3,
-  "liveEditorScreenshotMatchesPDF": true,
-  "editorScreenshotPixels": [
-    3840,
-    1400
+  "completeViewportScreenshots": [
+    {
+      "asset": "assets/outer-home-mobile.png",
+      "pixels": [
+        780,
+        1400
+      ],
+      "completeViewportMatchesPDF": true,
+      "sha256": "e0043f5053089ee27ebe9450bd5bc60d4158888de7eaed85e9c6063692af3a6e"
+    },
+    {
+      "asset": "assets/outer-article-mobile.png",
+      "pixels": [
+        780,
+        1400
+      ],
+      "completeViewportMatchesPDF": true,
+      "sha256": "eb8f30dbddd501f24e5d8832903772ed6fcf8467b0822d98537a2e8dab89c946"
+    },
+    {
+      "asset": "assets/inner-origin-mobile.png",
+      "pixels": [
+        780,
+        1400
+      ],
+      "completeViewportMatchesPDF": true,
+      "sha256": "1e4c5a5b1e2b1cc56218f6b3768e15fe256db9e4a960968ff710939f77071dde"
+    },
+    {
+      "asset": "assets/inner-origin-replies-mobile.png",
+      "pixels": [
+        780,
+        1400
+      ],
+      "completeViewportMatchesPDF": true,
+      "sha256": "a286b5c5ab2c4d3335644284250f247c09ab30057b7b9475a393111aeb8489e0"
+    },
+    {
+      "asset": "assets/editor-with-lin.png",
+      "pixels": [
+        3840,
+        1400
+      ],
+      "completeViewportMatchesPDF": true,
+      "sha256": "db080851302c3731f348440149176d8a6cb99f4bef29348457b4a399276a8aed"
+    },
+    {
+      "asset": "assets/reader-workbench-wide.png",
+      "pixels": [
+        3840,
+        1020
+      ],
+      "completeViewportMatchesPDF": true,
+      "sha256": "8c08500a6bc1c4ae1041ab353a57e4f97eda4667b491ba298cc54238ad5aab23"
+    }
   ],
-  "agentDetailCropBox": [
-    2980,
-    835,
-    3780,
-    965
-  ],
-  "agentDetailMatchesOriginalPixels": true,
-  "originalLogoAndScreenshotsUnchanged": true,
-  "panelWidthsMM": {
-    "worlds": 180,
-    "editor": 228,
-    "reader": 136
-  },
+  "croppedScreenshots": 0,
+  "originalLogoAndEditorScreenshotUnchanged": true,
   "qrDecodeCounts": {
     "preview": 2,
     "print150": 2,
@@ -42,25 +88,5 @@
   "originalQQCodePreserved": true,
   "realEditorCompileEvidencePreserved": true,
   "examplePDFPages": 1,
-  "pdfSHA256": "467644ea16e608fd8a1470b65744d81de015f3444908e9bf817b9f516f1d9ecf",
-  "productDetailCropsMatchOriginalPixels": {
-    "outer-community.png": [
-      85,
-      320,
-      1110,
-      1255
-    ],
-    "inner-photo.png": [
-      0,
-      80,
-      1080,
-      1065
-    ],
-    "reader-citation.png": [
-      0,
-      1000,
-      1179,
-      2160
-    ]
-  }
+  "pdfSHA256": "c51808d2fab7fb80b7999e6a27eaa359fe5e9856421c0d888c329c9648d24b0f"
 }
