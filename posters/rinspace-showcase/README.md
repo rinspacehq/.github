@@ -4,24 +4,24 @@
 
 [下载 A2 送印 PDF](rinspace-showcase-a2.pdf) · [查看高清海报](rinspace-showcase-preview.png) · [查看编辑器实景](assets/editor-with-lin.png) · [打开芥子环](https://rinspace.com/)
 
-![芥子环四分区海报：左上为表世界文章，右上为里世界分享与交流，左下为在线编辑器和琳的真实操作结果，右下为 PDF 阅读器与琳的问答；底部为官网和 QQ 群二维码。](rinspace-showcase-preview.png)
+![芥子环海报：上方并列放大表世界社区与里世界配图分享，下方为完整编辑工作区、琳的操作结果与 PDF 阅读问答实景，底部为官网和 QQ 群二维码。](rinspace-showcase-preview.png)
 
 ## 展示内容
 
-海报采用四分区排版，上方展示两个世界，下方展示写作与阅读工具。
+海报上方并列展示两个世界，下方展示写作与阅读工具。画面按内容分配空间，编辑器占更宽的位置。
 
 | | 左侧 | 右侧 |
 | --- | --- | --- |
 | 上方 | **表世界**：文章与书籍 | **里世界**：分享与交流 |
 | 下方 | **在线编辑器**：写作，与琳协作 | **PDF 阅读器**：阅读，与琳对话 |
 
-编辑器保留完整工作区，并放大同一张截图中的琳对话结果；阅读器展示问答和页码引用。
+表世界展示社区中的文章与书籍；里世界放大真实配图帖子。编辑器保留完整工作区，并放大同一张截图中的琳操作结果；阅读器突出正文、问答和页码引用。局部画面均从真实截图裁切并等比缩放。
 
 ## 画面来源
 
 编辑器画面于 2026 年 12 月 4 日从官网真实截取。示例文章《从一行公式开始》为海报专门撰写，琳实际读取并修改 `main.tex`，随后编译通过；截图中的正文与 PDF 预览为这次操作的真实结果。琳的局部放大取自同一张原始截图，只裁切和等比缩放，不改写界面。未使用生成图模拟产品界面，也未展示其他用户的私有稿件。[示例源码](source/example.tex) · [实际编译 PDF](source/example.pdf)
 
-其余画面沿用原海报：文章页和里世界配图来自[正式 Android 版](https://github.com/rinspacehq/rinspace-app/releases/tag/v0.2.16-preview.1)；阅读器和话题回复来自官网手机版，均为公开内容。[阅读器示例](https://rinspace.com/reader/pdf/publication/article/265) · [里世界话题](https://rinspace.com/p/117394107088485621)
+表世界社区画面于同日从[官网](https://rinspace.com/)重新截取，浏览器画幅为 1120 × 1020，海报放大其中的文章与书籍卡片。里世界配图沿用原海报的[正式 Android 版](https://github.com/rinspacehq/rinspace-app/releases/tag/v0.2.16-preview.1)截图；[阅读器示例](https://rinspace.com/reader/pdf/publication/article/265)沿用官网手机版的真实问答截图，展示公开正文与页码引用。[画面来源与裁切范围](source/captures.json)
 
 ## 送印
 

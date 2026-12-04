@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-04T13:40:51.235047+00:00",
+  "checkedAt": "2026-12-04T14:01:24.281789+00:00",
   "layout": {
     "topLeft": "表世界",
     "topRight": "里世界",
@@ -22,13 +22,18 @@
     1400
   ],
   "agentDetailCropBox": [
-    2958,
-    726,
-    3840,
-    988
+    2980,
+    835,
+    3780,
+    965
   ],
   "agentDetailMatchesOriginalPixels": true,
   "originalLogoAndScreenshotsUnchanged": true,
+  "panelWidthsMM": {
+    "worlds": 180,
+    "editor": 228,
+    "reader": 136
+  },
   "qrDecodeCounts": {
     "preview": 2,
     "print150": 2,
@@ -37,5 +42,25 @@
   "originalQQCodePreserved": true,
   "realEditorCompileEvidencePreserved": true,
   "examplePDFPages": 1,
-  "pdfSHA256": "12067d96caded794a73ccfb74faa6bb04414e07bc2485af2c8486f839a09e3dc"
+  "pdfSHA256": "467644ea16e608fd8a1470b65744d81de015f3444908e9bf817b9f516f1d9ecf",
+  "productDetailCropsMatchOriginalPixels": {
+    "outer-community.png": [
+      85,
+      320,
+      1110,
+      1255
+    ],
+    "inner-photo.png": [
+      0,
+      80,
+      1080,
+      1065
+    ],
+    "reader-citation.png": [
+      0,
+      1000,
+      1179,
+      2160
+    ]
+  }
 }

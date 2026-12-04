@@ -33,10 +33,10 @@ assert urlsplit(site).hostname == 'rinspace.com'
 assert urlsplit(qq).scheme == 'https' and urlsplit(qq).hostname == 'qm.qq.com'
 
 panels = [
-    ('表世界', '文章与书籍', 24, 145),
-    ('里世界', '分享与交流', 224, 145),
-    ('在线编辑器', '写作，与琳协作', 24, 340),
-    ('PDF 阅读器', '阅读，与琳对话', 224, 340),
+    ('表世界', '文章与书籍', 20, 132),
+    ('里世界', '分享与交流', 220, 132),
+    ('在线编辑器', '写作，与琳协作', 20, 344),
+    ('PDF 阅读器', '阅读，与琳对话', 264, 344),
 ]
 links = [('扫码体验','rinspace.com',site),('加入 QQ 群','群号 1060689666',qq)]
 brand='芥子环'
@@ -132,34 +132,30 @@ def qr(payload,left,top,side):
 poster.setFillColor(paper)
 poster.rect(0,0,*page,stroke=0,fill=1)
 poster.setFillColor(navy)
-poster.rect(0,y(514),page[0],(514-125)*mm,stroke=0,fill=1)
+poster.rect(0,y(520),page[0],(520-110)*mm,stroke=0,fill=1)
 
 picture(str(assets/'rinspace-mark.png'),21.4,16.8,20,20,mask='auto')
 wording(brand,46,31.7,9.5,'Display')
 wording('Rinspace',80,31.4,6.1,'Body',secondary)
-wording(slogan,24,78,36,'Display',limit=372)
-wording(value,25,105,8.4,'Body',secondary,limit=372)
-# Four clearly separated areas: two worlds above, writing and reading below.
+wording(slogan,24,73,36,'Display',limit=372)
+wording(value,25,98,8.4,'Body',secondary,limit=372)
+# Size each product view for the available area; the editor needs more width.
 poster.setStrokeColor(outline)
 poster.setLineWidth(0.3*mm)
-poster.line(x(210),y(140),x(210),y(500))
-poster.line(x(24),y(320),x(396),y(320))
+poster.line(x(20),y(328),x(400),y(328))
 for title,detail,left,baseline in panels:
-    wording(title,left,baseline,9.2,'Label',white,limit=172)
-    wording(detail,left,baseline+12,5.8,'Body',muted,limit=172)
+    wording(title,left,baseline,9.2,'Label',white,limit=180)
+    wording(detail,left,baseline+12,5.8,'Body',muted,limit=180)
 
-phone_width=64
-phone_height=phone_width*2400/1080
-product_screen(assets/'outer-article.png',78,166,phone_width,phone_height)
-product_screen(assets/'inner-photo.png',278,166,phone_width,109*phone_width/112,crop_top=80)
-product_screen(assets/'inner-brand-thread.png',278,166+120*phone_width/112,phone_width,128.9*phone_width/112,crop_top=305)
+product_screen(assets/'outer-community.png',20,155,180,180*935/1025,crop_box=(85,320,1110,1255))
+product_screen(assets/'inner-photo.png',220,155,180,180*985/1080,crop_box=(0,80,1080,1065))
 
 # Preserve the entire real workbench, then enlarge its actual conversation.
-product_screen(assets/'editor-with-lin.png',24,362,172,172*1400/3840)
-wording(agent_detail,24,441,5.6,'Body',muted,limit=172)
-agent_crop=(2958,726,3840,988)
-product_screen(assets/'editor-with-lin.png',24,451,172,172*262/882,crop_box=agent_crop)
-product_screen(assets/'reader-citation.png',278,362,phone_width,phone_width*2619/1179)
+product_screen(assets/'editor-with-lin.png',20,365,228,228*1400/3840)
+wording(agent_detail,20,463,5.6,'Body',muted,limit=228)
+agent_crop=(2980,835,3780,965)
+product_screen(assets/'editor-with-lin.png',20,471,228,228*130/800,crop_box=agent_crop)
+product_screen(assets/'reader-citation.png',264,365,136,136*1160/1179,crop_box=(0,1000,1179,2160))
 for left,(action,info,target) in zip((24,218),links):
     qr(target,left,530,50)
     wording(action,left+62,551,7.2,'Label')
