@@ -1,0 +1,8 @@
+{
+  "upstream": "https://github.com/google/fonts",
+  "commit": "3e6a55cf5c3a745ae5a90fef4229e9bcb8f1352a",
+  "fonts": [
+    {"file": "NotoSerifSC.ttf", "path": "ofl/notoserifsc/NotoSerifSC[wght].ttf", "sha256": "050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9"},
+    {"file": "NotoSansSC.ttf", "path": "ofl/notosanssc/NotoSansSC[wght].ttf", "sha256": "a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da"}
+  ]
+}
