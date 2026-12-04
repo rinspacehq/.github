@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-04",
+  "outerCommunity": {
+    "asset": "assets/outer-community.png",
+    "url": "https://rinspace.com/",
+    "viewportCSSPixels": [1120, 1020],
+    "deviceScaleFactor": 2,
+    "displayCropPixels": [85, 320, 1110, 1255]
+  },
+  "innerPost": {
+    "asset": "assets/inner-photo.png",
+    "displayCropPixels": [0, 80, 1080, 1065]
+  },
+  "editor": {
+    "asset": "assets/editor-with-lin.png",
+    "fullWorkbenchPreserved": true,
+    "agentResultCropPixels": [2980, 835, 3780, 965]
+  },
+  "reader": {
+    "asset": "assets/reader-citation.png",
+    "url": "https://rinspace.com/reader/pdf/publication/article/265",
+    "displayCropPixels": [0, 1000, 1179, 2160]
+  },
+  "processing": "Rectangular crops and proportional scaling of real screenshots; no UI text, controls, or replies are redrawn."
+}
