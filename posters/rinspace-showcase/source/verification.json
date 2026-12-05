@@ -109,5 +109,31 @@
     "page": 1,
     "citationNavigationVerified": true
   },
-  "pdfSHA256": "6136eca3e34f2b587a9f0c23749c62da488f94f35a946aa4e045e198e639d241"
+  "pdfSHA256": "6136eca3e34f2b587a9f0c23749c62da488f94f35a946aa4e045e198e639d241",
+  "rasterExport": {
+    "checkedAt": "2026-12-05T02:21:31.408189+00:00",
+    "file": "rinspace-showcase-300dpi.png",
+    "format": "PNG",
+    "pixels": [
+      5032,
+      8575
+    ],
+    "dpi": [
+      299.9994,
+      299.9994
+    ],
+    "mediaMM": [
+      426,
+      726
+    ],
+    "includesBleed": true,
+    "sourcePDF": "rinspace-showcase-print.pdf",
+    "sourcePDFSHA256": "6136eca3e34f2b587a9f0c23749c62da488f94f35a946aa4e045e198e639d241",
+    "sha256": "994609a2563234d5d83c24884cd78c21c2efb18253d9b882cbebf97c4d854104",
+    "qrDestinations": [
+      "https://qm.qq.com/q/kAnUA5HYGc",
+      "https://rinspace.com/"
+    ],
+    "command": "pdftoppm -r 300 -png -singlefile rinspace-showcase-print.pdf rinspace-showcase-300dpi"
+  }
 }
