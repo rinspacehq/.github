@@ -1,53 +1,35 @@
 {
-  "date": "2026-12-04",
-  "layout": "four mobile viewports above, two full-width desktop viewports below",
+  "date": "2026-12-05",
+  "layout": "four full-width desktop viewports, in order: outer world, inner world, editor, PDF reader",
   "captures": [
     {
-      "asset": "assets/outer-home-mobile.png",
+      "asset": "assets/outer-community-wide.png",
+      "date": "2026-12-05",
       "url": "https://rinspace.com/",
       "viewportCSSPixels": [
-        390,
-        700
+        1920,
+        520
       ],
       "deviceScaleFactor": 2,
       "scrollCSSPixels": 0,
       "completeViewport": true
     },
     {
-      "asset": "assets/outer-article-mobile.png",
-      "url": "https://rinspace.com/a/265",
-      "viewportCSSPixels": [
-        390,
-        700
-      ],
-      "deviceScaleFactor": 2,
-      "scrollCSSPixels": 190,
-      "completeViewport": true
-    },
-    {
-      "asset": "assets/inner-origin-mobile.png",
+      "asset": "assets/inner-world-wide.png",
+      "date": "2026-12-05",
       "url": "https://rinspace.com/p/117394107088485621",
       "viewportCSSPixels": [
-        390,
-        700
+        1920,
+        440
       ],
       "deviceScaleFactor": 2,
-      "scrollCSSPixels": 0,
-      "completeViewport": true
-    },
-    {
-      "asset": "assets/inner-origin-replies-mobile.png",
-      "url": "https://rinspace.com/p/117394107088485621",
-      "viewportCSSPixels": [
-        390,
-        700
-      ],
-      "deviceScaleFactor": 2,
-      "scrollCSSPixels": 310,
-      "completeViewport": true
+      "scrollCSSPixels": 110,
+      "completeViewport": true,
+      "namingQuestionAndAnswerVisible": true
     },
     {
       "asset": "assets/editor-with-lin.png",
+      "date": "2026-12-04",
       "title": "从一行公式开始",
       "viewportCSSPixels": [
         1920,
@@ -58,7 +40,8 @@
       "realFileEditAndCompilationVerified": true
     },
     {
-      "asset": "assets/reader-workbench-wide.png",
+      "asset": "assets/reader-with-lin-wide.png",
+      "date": "2026-12-05",
       "url": "https://rinspace.com/reader/pdf/publication/article/265",
       "viewportCSSPixels": [
         1920,
@@ -69,7 +52,10 @@
       "viewMode": "two-page",
       "zoomPercent": 100,
       "navigation": "page thumbnails",
-      "scrollCSSPixels": 180
+      "currentPage": 1,
+      "linPanelVisible": true,
+      "realAnswerAndPageCitationVerified": true,
+      "citationNavigationVerified": true
     }
   ],
   "processing": "Complete screenshots, proportional scaling only. No cropped product details, UI redrawing or invented replies."

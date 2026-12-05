@@ -1,15 +1,11 @@
 {
-  "checkedAt": "2026-12-04T14:29:37.915032+00:00",
+  "checkedAt": "2026-12-05T01:57:10.904516+00:00",
   "layout": {
-    "top": [
-      "outer home, mobile",
-      "outer article, mobile",
-      "inner naming discussion, mobile",
-      "inner replies, mobile"
-    ],
-    "below": [
+    "rows": [
+      "outer world, full width",
+      "inner world, full width",
       "editor, full width",
-      "PDF reader, full width"
+      "PDF reader with Lin AI, full width"
     ]
   },
   "trimMM": [
@@ -24,40 +20,22 @@
   "embeddedFonts": 3,
   "completeViewportScreenshots": [
     {
-      "asset": "assets/outer-home-mobile.png",
+      "asset": "assets/outer-community-wide.png",
       "pixels": [
-        780,
-        1400
+        3840,
+        1040
       ],
       "completeViewportMatchesPDF": true,
-      "sha256": "e0043f5053089ee27ebe9450bd5bc60d4158888de7eaed85e9c6063692af3a6e"
+      "sha256": "d0b0958777f7482c15dcad75f284564fbdea29944e49736f9b356798bc65d272"
     },
     {
-      "asset": "assets/outer-article-mobile.png",
+      "asset": "assets/inner-world-wide.png",
       "pixels": [
-        780,
-        1400
+        3840,
+        880
       ],
       "completeViewportMatchesPDF": true,
-      "sha256": "eb8f30dbddd501f24e5d8832903772ed6fcf8467b0822d98537a2e8dab89c946"
-    },
-    {
-      "asset": "assets/inner-origin-mobile.png",
-      "pixels": [
-        780,
-        1400
-      ],
-      "completeViewportMatchesPDF": true,
-      "sha256": "1e4c5a5b1e2b1cc56218f6b3768e15fe256db9e4a960968ff710939f77071dde"
-    },
-    {
-      "asset": "assets/inner-origin-replies-mobile.png",
-      "pixels": [
-        780,
-        1400
-      ],
-      "completeViewportMatchesPDF": true,
-      "sha256": "a286b5c5ab2c4d3335644284250f247c09ab30057b7b9475a393111aeb8489e0"
+      "sha256": "7c7d5f91a46e747e23775631b084d8909a34eda100154186b24d0d76afa0f496"
     },
     {
       "asset": "assets/editor-with-lin.png",
@@ -69,13 +47,13 @@
       "sha256": "db080851302c3731f348440149176d8a6cb99f4bef29348457b4a399276a8aed"
     },
     {
-      "asset": "assets/reader-workbench-wide.png",
+      "asset": "assets/reader-with-lin-wide.png",
       "pixels": [
         3840,
         1020
       ],
       "completeViewportMatchesPDF": true,
-      "sha256": "8c08500a6bc1c4ae1041ab353a57e4f97eda4667b491ba298cc54238ad5aab23"
+      "sha256": "8f678d13dda7e33c48397279c3819f055b87556e32ee8043e14141d99b5f5801"
     }
   ],
   "croppedScreenshots": 0,
@@ -88,5 +66,43 @@
   "originalQQCodePreserved": true,
   "realEditorCompileEvidencePreserved": true,
   "examplePDFPages": 1,
-  "pdfSHA256": "c51808d2fab7fb80b7999e6a27eaa359fe5e9856421c0d888c329c9648d24b0f"
+  "readerLiveProof": {
+    "url": "https://rinspace.com/reader/pdf/publication/article/265",
+    "viewport": [
+      1920,
+      510
+    ],
+    "deviceScaleFactor": 2,
+    "question": "用一句简短的话解释第 1 页的可测空间，并附上页码引用。不超过 45 个字。",
+    "answer": "\n可测空间是 σ 代数 F 与集合 Ω 组成的二元组 (Ω, F)，其中 F 中的集合称为可测集 [p:1]。\n\n第 1 页",
+    "citationVisible": true,
+    "panel": {
+      "x": 1561,
+      "y": 49,
+      "width": 359,
+      "height": 461
+    },
+    "network": [
+      {
+        "method": "GET",
+        "path": "/api/reader/v1/agent/test-mode",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/reader/v1/agent/test/turns",
+        "status": 200
+      },
+      {
+        "method": "POST",
+        "path": "/api/reader/v1/agent/test/turns",
+        "status": 200
+      }
+    ],
+    "viewMode": "two-page",
+    "navigation": "page thumbnails",
+    "page": 1,
+    "citationNavigationVerified": true
+  },
+  "pdfSHA256": "c94a3678b3e32d29daad197584b2a3b23597a214cefb5fae2dcc7e5ad5190f12"
 }

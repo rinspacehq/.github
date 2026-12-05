@@ -4,28 +4,28 @@
 
 [下载 A2 送印 PDF](rinspace-showcase-a2.pdf) · [查看高清海报](rinspace-showcase-preview.png) · [打开芥子环](https://rinspace.com/)
 
-![芥子环产品海报：上方四列完整手机窄屏，依次为表世界首页、文章详情、里世界命名由来的提问与回应；下方为横贯版面的编辑器与 PDF 阅读器完整宽屏；底部为官网与 QQ 群二维码。](rinspace-showcase-preview.png)
+![芥子环产品海报：四行完整宽屏，依次展示表世界、里世界、在线编辑器与 PDF 阅读器；编辑器展示琳的实际协作，阅读器展示琳的回答与页码引用；底部为官网与 QQ 群二维码。](rinspace-showcase-preview.png)
 
 ## 展示内容
 
-上方用四列完整手机画面展示两个世界，下方用两张完整宽屏展示写作与阅读工作区。
+四行宽屏，依次展示两个世界、写作与阅读。每张画面横贯版面，按实际工作区的比例排布。
 
 | 位置 | 画面 |
 | --- | --- |
-| 上方左侧两列 · 表世界 | [首页](assets/outer-home-mobile.png)、[文章详情](assets/outer-article-mobile.png) |
-| 上方右侧两列 · 里世界 | [芥子环命名由来的提问](assets/inner-origin-mobile.png)、[命名说明与回应](assets/inner-origin-replies-mobile.png) |
-| 中部整行 · 在线编辑器 | [源码、PDF 预览与琳的真实协作记录](assets/editor-with-lin.png) |
-| 下部整行 · PDF 阅读器 | [宽屏阅读、页面导航与批注工具](assets/reader-workbench-wide.png) |
+| 第一行 · 表世界 | [社区流中的文章与书籍](assets/outer-community-wide.png) |
+| 第二行 · 里世界 | [关于芥子环命名的提问与回应](assets/inner-world-wide.png) |
+| 第三行 · 在线编辑器 | [源码、PDF 预览与琳的实际协作](assets/editor-with-lin.png) |
+| 第四行 · PDF 阅读器 | [双页阅读、琳的回答与页码引用](assets/reader-with-lin-wide.png) |
 
 所有产品画面均为完整浏览器视口，只做等比缩放；保留工具栏、页面布局与操作上下文。[截图来源和画幅](source/captures.json)
 
 ## 画面来源
 
-表世界首页、文章页与里世界讨论于 2026 年 12 月 4 日从官网重新截取，手机视口为 390 × 700。文章展示《可测空间》的阅读位置；里世界两张截图展示同一条公开讨论的提问、命名解释和后续回应。[文章](https://rinspace.com/a/265) · [命名讨论](https://rinspace.com/p/117394107088485621)
+表世界与里世界于 2026 年 12 月 5 日从官网截取。表世界展示社区流，里世界在同一画面中保留命名提问与作者的解释。[社区流](https://rinspace.com/) · [命名讨论](https://rinspace.com/p/117394107088485621)
 
-编辑器保留同日已实测的完整宽屏：示例《从一行公式开始》为海报专门撰写，琳实际读取并修改 `main.tex`，随后编译成功。源码、编译预览与琳的对话均为真实结果。[示例源码](source/example.tex) · [实际编译 PDF](source/example.pdf)
+编辑器保留 12 月 4 日已实测的完整宽屏：示例《从一行公式开始》为海报专门撰写，琳实际读取并修改 `main.tex`，随后编译成功。源码、编译预览与琳的对话均为真实结果。[示例源码](source/example.tex) · [实际编译 PDF](source/example.pdf)
 
-PDF 阅读器于同日从官网重新截取，使用同一篇公开文章的 PDF，展示双页视图和页面导航。[打开阅读器](https://rinspace.com/reader/pdf/publication/article/265)
+PDF 阅读器于 12 月 5 日从官网截取，展示《可测空间》的双页视图、页面导航和琳的问答。琳实际解释了可测空间，并给出可点击的「第 1 页」引用，已实测跳转。[打开阅读器](https://rinspace.com/reader/pdf/publication/article/265)
 
 原有 Logo、官网二维码与 QQ 群二维码保留。产品界面、回复和控件均未重绘。
 
@@ -46,3 +46,5 @@ python source/build-poster.py --fonts /path/to/fonts
 ```
 
 如安装了 Poppler 的 `pdftoppm`，脚本会同时生成预览图。
+
+[成品核验记录](source/verification.json)：四张完整截图、嵌入字体、尺寸与二维码均已核验。
