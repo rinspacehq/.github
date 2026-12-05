@@ -19,7 +19,7 @@ from reportlab.pdfgen import canvas
 
 import argparse
 import tempfile
-parser = argparse.ArgumentParser(description='Build the Rinspace A2 writing, reading and sharing poster.')
+parser = argparse.ArgumentParser(description='Build the Rinspace writing, reading and sharing poster.')
 parser.add_argument('--fonts', type=Path, required=True, help='Directory containing the two verified Noto SC variable TTF files.')
 args = parser.parse_args()
 output = Path(__file__).resolve().parents[1]
@@ -33,10 +33,10 @@ assert urlsplit(site).hostname == 'rinspace.com'
 assert urlsplit(qq).scheme == 'https' and urlsplit(qq).hostname == 'qm.qq.com'
 
 wide_views = [
-    ('表世界', '文章与书籍', 'outer-community-wide.png', 520),
-    ('里世界', '关于芥子环的一段对话', 'inner-world-wide.png', 440),
+    ('表世界', '文章与书籍', 'outer-community-wide.png', 700),
+    ('里世界', '关于芥子环的一段对话', 'inner-world-wide.png', 700),
     ('在线编辑器', '写作，与琳协作', 'editor-with-lin.png', 700),
-    ('PDF 阅读器', '与琳共读 · 页码引用', 'reader-with-lin-wide.png', 510),
+    ('PDF 阅读器', '与琳共读 · 页码引用', 'reader-with-lin-wide.png', 700),
 ]
 links = [('扫码体验','rinspace.com',site),('加入 QQ 群','群号 1060689666',qq)]
 brand='芥子环'
@@ -58,7 +58,9 @@ for role, family, weight in [('Display','NotoSerifSC',640),('Label','NotoSansSC'
     static.save(filename)
     pdfmetrics.registerFont(TTFont(role,str(filename)))
 
-width,height,bleed=420,594,3
+width,height,bleed=420,720,3
+footer_top=height-55
+product_bottom=footer_top-5
 page=((width+bleed*2)*mm,(height+bleed*2)*mm)
 ink=HexColor('#152D40')
 secondary=HexColor('#38546B')
@@ -70,7 +72,7 @@ outline=HexColor('#365871')
 poster=canvas.Canvas(str(stage/'unboxed-product.pdf'),pagesize=page,initialFontName='Body',pageCompression=1)
 poster.setTitle('芥子环 · 一个环，两个世界。')
 poster.setAuthor('Rinspace')
-poster.setSubject('芥子环产品展示海报：写作、阅读与分享，A2 竖版')
+poster.setSubject('芥子环产品展示海报：写作、阅读与分享，420 × 720 mm 竖版')
 
 def x(mm_value): return (bleed+mm_value)*mm
 
@@ -122,7 +124,7 @@ def qr(payload,left,top,side):
 poster.setFillColor(paper)
 poster.rect(0,0,*page,stroke=0,fill=1)
 poster.setFillColor(navy)
-poster.rect(0,y(534),page[0],(534-46)*mm,stroke=0,fill=1)
+poster.rect(0,y(product_bottom),page[0],(product_bottom-46)*mm,stroke=0,fill=1)
 
 picture(str(assets/'rinspace-mark.png'),20,5,14,14,mask='auto')
 wording(brand,40,17,8,'Display')
@@ -131,8 +133,8 @@ wording(slogan,20,40,26,'Display',limit=380)
 value_width = pdfmetrics.stringWidth(value, 'Body', 6*mm)/mm
 wording(value,400-value_width,16.6,6,'Body',secondary,limit=98)
 
-# Four complete desktop viewports, each at full content width. Row heights
-# follow the actual viewports so the editor retains its complete workspace.
+# Four equally sized, complete desktop viewports. Extend the poster instead
+# of squeezing the workspaces into a fixed paper height.
 top = 59
 for title, detail, filename, viewport_height in wide_views:
     h = 380*viewport_height/1920
@@ -141,20 +143,20 @@ for title, detail, filename, viewport_height in wide_views:
     product_screen(assets/filename,20,top,380,h)
     last_screen_bottom = top+h
     top += h+15
-assert last_screen_bottom <= 534, 'Product screens must not overlap the QR footer'
+assert last_screen_bottom <= product_bottom, 'Product screens must not overlap the QR footer'
 for left,(action,info,target) in zip((24,218),links):
-    qr(target,left,539,50)
-    wording(action,left+62,557,7.2,'Label')
-    wording(info,left+62,574,5.8,'Body',secondary)
+    qr(target,left,footer_top,50)
+    wording(action,left+62,footer_top+18,7.2,'Label')
+    wording(info,left+62,footer_top+35,5.8,'Body',secondary)
 
 poster.showPage()
 poster.save()
 writer=PdfWriter(clone_from=PdfReader(stage/'unboxed-product.pdf'))
 writer.pages[0].trimbox=RectangleObject((bleed*mm,bleed*mm,(width+bleed)*mm,(height+bleed)*mm))
 writer.pages[0].bleedbox=RectangleObject((0,0,*page))
-with (output/'rinspace-showcase-a2.pdf').open('wb') as pdf:
+with (output/'rinspace-showcase-print.pdf').open('wb') as pdf:
     writer.write(pdf)
 
 shutil.rmtree(stage)
 if shutil.which("pdftoppm"):
-    subprocess.run(["pdftoppm", "-scale-to", "2200", "-png", "-singlefile", str(output / "rinspace-showcase-a2.pdf"), str(output / "rinspace-showcase-preview")], check=True)
+    subprocess.run(["pdftoppm", "-scale-to", "2800", "-png", "-singlefile", str(output / "rinspace-showcase-print.pdf"), str(output / "rinspace-showcase-preview")], check=True)

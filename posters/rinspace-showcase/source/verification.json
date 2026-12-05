@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T01:57:10.904516+00:00",
+  "checkedAt": "2026-12-05T02:06:38.986613+00:00",
   "layout": {
     "rows": [
       "outer world, full width",
@@ -10,11 +10,11 @@
   },
   "trimMM": [
     420,
-    594
+    720
   ],
   "mediaMM": [
     426,
-    600
+    726
   ],
   "bleedMM": 3,
   "embeddedFonts": 3,
@@ -23,19 +23,19 @@
       "asset": "assets/outer-community-wide.png",
       "pixels": [
         3840,
-        1040
+        1400
       ],
       "completeViewportMatchesPDF": true,
-      "sha256": "d0b0958777f7482c15dcad75f284564fbdea29944e49736f9b356798bc65d272"
+      "sha256": "e6d4ec5900b971d94b91d56f314cf79bea2f721cd0729b1b205f82d66fa02406"
     },
     {
       "asset": "assets/inner-world-wide.png",
       "pixels": [
         3840,
-        880
+        1400
       ],
       "completeViewportMatchesPDF": true,
-      "sha256": "7c7d5f91a46e747e23775631b084d8909a34eda100154186b24d0d76afa0f496"
+      "sha256": "86ec32ae6db8088eaa66f4d0d4d679a5881ed165196ff0585ef62c015fe2ade4"
     },
     {
       "asset": "assets/editor-with-lin.png",
@@ -50,13 +50,18 @@
       "asset": "assets/reader-with-lin-wide.png",
       "pixels": [
         3840,
-        1020
+        1400
       ],
       "completeViewportMatchesPDF": true,
-      "sha256": "8f678d13dda7e33c48397279c3819f055b87556e32ee8043e14141d99b5f5801"
+      "sha256": "959d8bc619ff8e0e1ed7a9ebd6bee5751c0ddadef583ce53197c0039e75e4406"
     }
   ],
   "croppedScreenshots": 0,
+  "equalHeightRows": true,
+  "screenshotSizeMM": [
+    380,
+    138.54166666666666
+  ],
   "originalLogoAndEditorScreenshotUnchanged": true,
   "qrDecodeCounts": {
     "preview": 2,
@@ -70,7 +75,7 @@
     "url": "https://rinspace.com/reader/pdf/publication/article/265",
     "viewport": [
       1920,
-      510
+      700
     ],
     "deviceScaleFactor": 2,
     "question": "用一句简短的话解释第 1 页的可测空间，并附上页码引用。不超过 45 个字。",
@@ -80,7 +85,7 @@
       "x": 1561,
       "y": 49,
       "width": 359,
-      "height": 461
+      "height": 651
     },
     "network": [
       {
@@ -104,5 +109,5 @@
     "page": 1,
     "citationNavigationVerified": true
   },
-  "pdfSHA256": "c94a3678b3e32d29daad197584b2a3b23597a214cefb5fae2dcc7e5ad5190f12"
+  "pdfSHA256": "b2b1c58b8dc46c6ce43c8ba445ba58894c621ea1e196ca037ab4a488b990776b"
 }
