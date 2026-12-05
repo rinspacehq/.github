@@ -2,7 +2,7 @@
 
 **一个环，两个世界。** 写作 · 阅读 · 分享
 
-[下载送印 PDF](rinspace-showcase-print.pdf) · [查看高清海报](rinspace-showcase-preview.png) · [打开芥子环](https://rinspace.com/)
+[下载送印 PDF](rinspace-showcase-print.pdf) · [下载 300 dpi 高清 PNG](rinspace-showcase-300dpi.png) · [查看预览](rinspace-showcase-preview.png) · [打开芥子环](https://rinspace.com/)
 
 ![芥子环产品海报：四行完整宽屏，依次展示表世界、里世界、在线编辑器与 PDF 阅读器；编辑器展示琳的实际协作，阅读器展示琳的回答与页码引用；底部为官网与 QQ 群二维码。](rinspace-showcase-preview.png)
 
@@ -32,6 +32,7 @@ PDF 阅读器于 12 月 5 日从官网截取，展示《可测空间》的双页
 ## 送印
 
 - 自定义竖版，成品 **420 × 720 mm**，四边各 **3 mm 出血**。PDF 整页为 **426 × 726 mm**，含裁切框。
+- 高清 PNG 由同一份 PDF 直接导出，**300 dpi，5032 × 8575 像素**，包含相同出血区域。
 - 字体已嵌入，二维码为矢量。交付印店时使用 PDF，按成品尺寸裁切。
 - 先打样，用手机扫官网码、用 QQ 扫群码。官网为 **rinspace.com**，QQ群为 **1060689666**。
 
@@ -45,6 +46,10 @@ python source/fetch-fonts.py /path/to/fonts
 python source/build-poster.py --fonts /path/to/fonts
 ```
 
-如安装了 Poppler 的 `pdftoppm`，脚本会同时生成预览图。
+如安装了 Poppler 的 `pdftoppm`，脚本会同时生成预览图和 300 dpi 高清 PNG。也可以单独转换现有 PDF：
+
+```sh
+pdftoppm -r 300 -png -singlefile rinspace-showcase-print.pdf rinspace-showcase-300dpi
+```
 
 [成品核验记录](source/verification.json)：四张完整截图、嵌入字体、尺寸与二维码均已核验。

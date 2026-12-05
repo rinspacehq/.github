@@ -160,3 +160,4 @@ with (output/'rinspace-showcase-print.pdf').open('wb') as pdf:
 shutil.rmtree(stage)
 if shutil.which("pdftoppm"):
     subprocess.run(["pdftoppm", "-scale-to", "2800", "-png", "-singlefile", str(output / "rinspace-showcase-print.pdf"), str(output / "rinspace-showcase-preview")], check=True)
+    subprocess.run(["pdftoppm", "-r", "300", "-png", "-singlefile", str(output / "rinspace-showcase-print.pdf"), str(output / "rinspace-showcase-300dpi")], check=True)
