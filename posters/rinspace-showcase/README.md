@@ -13,9 +13,9 @@
 | 位置 | 画面 |
 | --- | --- |
 | 第一行 · 表世界 | [社区流中的文章与书籍](assets/outer-community-wide.png) |
-| 第二行 · 里世界 | [关于芥子环命名的提问与回应](assets/inner-world-wide.png) |
+| 第二行 · 里世界 | [推文](assets/inner-world-wide.png) |
 | 第三行 · 在线编辑器 | [源码、PDF 预览与琳的实际协作](assets/editor-with-lin.png) |
-| 第四行 · PDF 阅读器 | [双页阅读、琳的回答与页码引用](assets/reader-with-lin-wide.png) |
+| 第四行 · PDF 阅读器 | [阅读，与琳共读](assets/reader-with-lin-wide.png) |
 
 所有产品画面均为完整浏览器视口，只做等比缩放；保留工具栏、页面布局与操作上下文。[截图来源和画幅](source/captures.json)
 
