@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "layout": "four full-width desktop viewports, in order: outer world, inner world, editor, PDF reader",
+  "layout": "four equal-height full-width desktop viewports, in order: outer world, inner world, editor, PDF reader",
   "captures": [
     {
       "asset": "assets/outer-community-wide.png",
@@ -8,7 +8,7 @@
       "url": "https://rinspace.com/",
       "viewportCSSPixels": [
         1920,
-        520
+        700
       ],
       "deviceScaleFactor": 2,
       "scrollCSSPixels": 0,
@@ -20,10 +20,10 @@
       "url": "https://rinspace.com/p/117394107088485621",
       "viewportCSSPixels": [
         1920,
-        440
+        700
       ],
       "deviceScaleFactor": 2,
-      "scrollCSSPixels": 110,
+      "scrollCSSPixels": 0,
       "completeViewport": true,
       "namingQuestionAndAnswerVisible": true
     },
@@ -45,7 +45,7 @@
       "url": "https://rinspace.com/reader/pdf/publication/article/265",
       "viewportCSSPixels": [
         1920,
-        510
+        700
       ],
       "deviceScaleFactor": 2,
       "completeViewport": true,
