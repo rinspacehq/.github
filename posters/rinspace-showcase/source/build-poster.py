@@ -34,9 +34,9 @@ assert urlsplit(qq).scheme == 'https' and urlsplit(qq).hostname == 'qm.qq.com'
 
 wide_views = [
     ('表世界', '文章与书籍', 'outer-community-wide.png', 700),
-    ('里世界', '关于芥子环的一段对话', 'inner-world-wide.png', 700),
+    ('里世界', '推文', 'inner-world-wide.png', 700),
     ('在线编辑器', '写作，与琳协作', 'editor-with-lin.png', 700),
-    ('PDF 阅读器', '与琳共读 · 页码引用', 'reader-with-lin-wide.png', 700),
+    ('PDF 阅读器', '阅读，与琳共读', 'reader-with-lin-wide.png', 700),
 ]
 links = [('扫码体验','rinspace.com',site),('加入 QQ 群','群号 1060689666',qq)]
 brand='芥子环'
