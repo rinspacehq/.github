@@ -32,21 +32,17 @@ qq = links_data['qqGroup']
 assert urlsplit(site).hostname == 'rinspace.com'
 assert urlsplit(qq).scheme == 'https' and urlsplit(qq).hostname == 'qm.qq.com'
 
-mobile_views = [
-    ('首页', 'outer-home-mobile.png', 20),
-    ('文章详情', 'outer-article-mobile.png', 119+1/3),
-    ('命名由来', 'inner-origin-mobile.png', 218+2/3),
-    ('对话与回应', 'inner-origin-replies-mobile.png', 318),
-]
 wide_views = [
-    ('在线编辑器', '写作，与琳协作', 'editor-with-lin.png', 256, 264, 380*700/1920),
-    ('PDF 阅读器', '阅读与批注', 'reader-workbench-wide.png', 416, 424, 380*510/1920),
+    ('表世界', '文章与书籍', 'outer-community-wide.png', 520),
+    ('里世界', '关于芥子环的一段对话', 'inner-world-wide.png', 440),
+    ('在线编辑器', '写作，与琳协作', 'editor-with-lin.png', 700),
+    ('PDF 阅读器', '与琳共读 · 页码引用', 'reader-with-lin-wide.png', 510),
 ]
 links = [('扫码体验','rinspace.com',site),('加入 QQ 群','群号 1060689666',qq)]
 brand='芥子环'
 slogan='一个环，两个世界。'
 value='写作 · 阅读 · 分享'
-characters=brand+'Rinspace'+slogan+value+'表世界里世界'+''.join(row[0] for row in mobile_views)+''.join(''.join(row[:2]) for row in wide_views)+''.join(''.join(row[:2]) for row in links)
+characters=brand+'Rinspace'+slogan+value+'表世界里世界'+''.join(''.join(row[:2]) for row in wide_views)+''.join(''.join(row[:2]) for row in links)
 for role, family, weight in [('Display','NotoSerifSC',640),('Label','NotoSansSC',620),('Body','NotoSansSC',470)]:
     font_file = args.fonts / f'{family}.ttf'
     expected = {'NotoSerifSC':'050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9', 'NotoSansSC':'a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da'}[family]
@@ -126,24 +122,26 @@ def qr(payload,left,top,side):
 poster.setFillColor(paper)
 poster.rect(0,0,*page,stroke=0,fill=1)
 poster.setFillColor(navy)
-poster.rect(0,y(534),page[0],(534-62)*mm,stroke=0,fill=1)
+poster.rect(0,y(534),page[0],(534-46)*mm,stroke=0,fill=1)
 
 picture(str(assets/'rinspace-mark.png'),20,5,14,14,mask='auto')
 wording(brand,40,17,8,'Display')
 wording('Rinspace',69,16.6,5.2,'Body',secondary)
-wording(slogan,20,45,30,'Display',limit=380)
-wording(value,21,57,7,'Body',secondary,limit=380)
+wording(slogan,20,40,26,'Display',limit=380)
+value_width = pdfmetrics.stringWidth(value, 'Body', 6*mm)/mm
+wording(value,400-value_width,16.6,6,'Body',secondary,limit=98)
 
-# Whole mobile viewports above, two full-width workbenches below. No crops.
-wording('表世界',20,77,8.5,'Label',white,limit=184)
-wording('里世界',218+2/3,77,8.5,'Label',white,limit=184)
-for label,filename,left in mobile_views:
-    wording(label,left,88,5.5,'Body',muted,limit=82)
-    product_screen(assets/filename,left,96,82,82*700/390)
-for title,detail,filename,baseline,top,h in wide_views:
-    wording(title,20,baseline,8.5,'Label',white,limit=78)
-    wording(detail,100,baseline,5.6,'Body',muted,limit=300)
+# Four complete desktop viewports, each at full content width. Row heights
+# follow the actual viewports so the editor retains its complete workspace.
+top = 59
+for title, detail, filename, viewport_height in wide_views:
+    h = 380*viewport_height/1920
+    wording(title,20,top-4.5,7.5,'Label',white,limit=78)
+    wording(detail,100,top-4.5,5.6,'Body',muted,limit=300)
     product_screen(assets/filename,20,top,380,h)
+    last_screen_bottom = top+h
+    top += h+15
+assert last_screen_bottom <= 534, 'Product screens must not overlap the QR footer'
 for left,(action,info,target) in zip((24,218),links):
     qr(target,left,539,50)
     wording(action,left+62,557,7.2,'Label')
