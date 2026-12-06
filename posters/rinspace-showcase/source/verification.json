@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06T11:30:25.383874+00:00",
+  "checkedAt": "2026-12-06T12:52:51.497793+00:00",
   "layout": {
     "rows": [
       "outer world, full width",
@@ -9,14 +9,14 @@
     ]
   },
   "trimMM": [
-    420,
-    720
+    600,
+    900
   ],
   "mediaMM": [
-    426,
-    726
+    600,
+    900
   ],
-  "bleedMM": 3,
+  "bleedMM": 0,
   "embeddedFonts": 3,
   "completeViewportScreenshots": [
     {
@@ -59,8 +59,8 @@
   "croppedScreenshots": 0,
   "equalHeightRows": true,
   "screenshotSizeMM": [
-    380,
-    138.54166666666666
+    500,
+    182.29166666666666
   ],
   "originalLogoAndEditorScreenshotUnchanged": true,
   "qrDecodeCounts": {
@@ -108,27 +108,27 @@
     "page": 1,
     "citationNavigationVerified": true
   },
-  "pdfSHA256": "21fefcaa20f5b845029ab5c66e41cfe7970a328f62d129da1573de308f0353be",
+  "pdfSHA256": "d71e5209be302cf147b0d194d521024e3ce0db918fff033122ea3da896a15959",
   "rasterExport": {
-    "checkedAt": "2026-12-06T11:30:25.383874+00:00",
+    "checkedAt": "2026-12-06T12:52:51.497793+00:00",
     "file": "rinspace-showcase-300dpi.png",
     "format": "PNG",
     "pixels": [
-      5032,
-      8575
+      7087,
+      10630
     ],
     "dpi": [
       299.9994,
       299.9994
     ],
     "mediaMM": [
-      426,
-      726
+      600,
+      900
     ],
-    "includesBleed": true,
+    "includesBleed": false,
     "sourcePDF": "rinspace-showcase-print.pdf",
-    "sourcePDFSHA256": "21fefcaa20f5b845029ab5c66e41cfe7970a328f62d129da1573de308f0353be",
-    "sha256": "1f4d1750ef66e0e8c0570baaf51b5da097f903af66057b58bf10955d34308ed8",
+    "sourcePDFSHA256": "d71e5209be302cf147b0d194d521024e3ce0db918fff033122ea3da896a15959",
+    "sha256": "1849cc05b7c8ccefa7cbb1ab28f615db64693bc9875a3405916de06887a855dc",
     "qrDestinations": [
       "https://qm.qq.com/q/kAnUA5HYGc",
       "https://rinspace.com/"
@@ -136,6 +136,46 @@
     "command": "pdftoppm -r 300 -png -singlefile rinspace-showcase-print.pdf rinspace-showcase-300dpi"
   },
   "productPositioning": "以 Tag 为核心的长文社区",
-  "headerTextOnlyChange": true,
-  "posterBodyPixelIdentical": true
+  "pageAspectRatio": "2:3",
+  "screenshotPlacements": [
+    {
+      "leftMM": 49.99999,
+      "topMM": 64.99992,
+      "widthMM": 500.00006,
+      "heightMM": 182.29167
+    },
+    {
+      "leftMM": 49.99999,
+      "topMM": 262.2916,
+      "widthMM": 500.00006,
+      "heightMM": 182.29167
+    },
+    {
+      "leftMM": 49.99999,
+      "topMM": 459.58331,
+      "widthMM": 500.00006,
+      "heightMM": 182.29167
+    },
+    {
+      "leftMM": 49.99999,
+      "topMM": 656.87499,
+      "widthMM": 500.00006,
+      "heightMM": 182.29167
+    }
+  ],
+  "allScreenshotAssetsUnchanged": true,
+  "screenshotAspectRatiosPreserved": true,
+  "bleedExport": {
+    "file": "rinspace-showcase-bleed.pdf",
+    "mediaMM": [
+      606,
+      906
+    ],
+    "trimMM": [
+      600,
+      900
+    ],
+    "bleedMM": 3,
+    "sha256": "215041f6057b511c14c346bc039b01e50ba7c33b6b1bb2436d604e642433696a"
+  }
 }

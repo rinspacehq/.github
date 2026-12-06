@@ -4,13 +4,13 @@
 
 一个环，两个世界。写作 · 阅读 · 分享
 
-[下载送印 PDF](rinspace-showcase-print.pdf) · [下载 300 dpi 高清 PNG](rinspace-showcase-300dpi.png) · [查看预览](rinspace-showcase-preview.png) · [打开芥子环](https://rinspace.com/)
+[下载 60 × 90 cm PDF（2:3）](rinspace-showcase-print.pdf) · [下载 300 dpi 高清 PNG](rinspace-showcase-300dpi.png) · [查看预览](rinspace-showcase-preview.png) · [打开芥子环](https://rinspace.com/)
 
 ![芥子环产品海报：四行完整宽屏，依次展示表世界、里世界、在线编辑器与 PDF 阅读器；编辑器展示琳的实际协作，阅读器展示琳的回答与页码引用；底部为官网与 QQ 群二维码。](rinspace-showcase-preview.png)
 
 ## 展示内容
 
-四行等高宽屏，依次展示两个世界、写作与阅读。四张画面均为 1920 × 700 的完整工作区，等比排布；海报随内容加长。
+四行等高宽屏，依次展示两个世界、写作与阅读。四张画面均为 1920 × 700 的完整工作区，保持原始比例，排布于 60 × 90 cm 竖版海报。
 
 | 位置 | 画面 |
 | --- | --- |
@@ -33,9 +33,10 @@ PDF 阅读器于 12 月 5 日从官网截取，展示《可测空间》的双页
 
 ## 送印
 
-- 自定义竖版，成品 **420 × 720 mm**，四边各 **3 mm 出血**。PDF 整页为 **426 × 726 mm**，含裁切框。
-- 高清 PNG 由同一份 PDF 直接导出，**300 dpi，5032 × 8575 像素**，包含相同出血区域。
-- 字体已嵌入，二维码为矢量。交付印店时使用 PDF，按成品尺寸裁切。
+- 主要送印文件为 [rinspace-showcase-print.pdf](rinspace-showcase-print.pdf)，PDF 整页与成品均为 **600 × 900 mm（60 × 90 cm，2:3）**。印店选择「实际大小／100%」即可。
+- 印店要求出血时，使用 [3 mm 出血版 PDF](rinspace-showcase-bleed.pdf)：整页 **606 × 906 mm**，裁切框仍为 **600 × 900 mm**。
+- 高清 PNG 从主要送印 PDF 导出，**300 dpi，7087 × 10630 像素**，对应 60 × 90 cm 成品，不含出血。
+- 字体已嵌入，二维码为矢量；四张截图完整保留、等比排布。
 - 先打样，用手机扫官网码、用 QQ 扫群码。官网为 **rinspace.com**，QQ群为 **1060689666**。
 
 ## 排版源文件
