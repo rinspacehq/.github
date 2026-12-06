@@ -41,8 +41,9 @@ wide_views = [
 links = [('扫码体验','rinspace.com',site),('加入 QQ 群','群号 1060689666',qq)]
 brand='芥子环'
 slogan='一个环，两个世界。'
+positioning='以 Tag 为核心的长文社区'
 value='写作 · 阅读 · 分享'
-characters=brand+'Rinspace'+slogan+value+'表世界里世界'+''.join(''.join(row[:2]) for row in wide_views)+''.join(''.join(row[:2]) for row in links)
+characters=brand+'Rinspace'+slogan+positioning+value+'表世界里世界'+''.join(''.join(row[:2]) for row in wide_views)+''.join(''.join(row[:2]) for row in links)
 for role, family, weight in [('Display','NotoSerifSC',640),('Label','NotoSansSC',620),('Body','NotoSansSC',470)]:
     font_file = args.fonts / f'{family}.ttf'
     expected = {'NotoSerifSC':'050080d9255a86808f2945bffac582b31ef32bc36411ce29563b4961670c66f9', 'NotoSansSC':'a3041811a78c361b1de50f953c805e0244951c21c5bd412f7232ef0d899af0da'}[family]
@@ -72,7 +73,7 @@ outline=HexColor('#365871')
 poster=canvas.Canvas(str(stage/'unboxed-product.pdf'),pagesize=page,initialFontName='Body',pageCompression=1)
 poster.setTitle('芥子环 · 一个环，两个世界。')
 poster.setAuthor('Rinspace')
-poster.setSubject('芥子环产品展示海报：写作、阅读与分享，420 × 720 mm 竖版')
+poster.setSubject('芥子环产品展示海报：以 Tag 为核心的长文社区，写作、阅读与分享，420 × 720 mm 竖版')
 
 def x(mm_value): return (bleed+mm_value)*mm
 
@@ -130,8 +131,10 @@ picture(str(assets/'rinspace-mark.png'),20,5,14,14,mask='auto')
 wording(brand,40,17,8,'Display')
 wording('Rinspace',69,16.6,5.2,'Body',secondary)
 wording(slogan,20,40,26,'Display',limit=380)
-value_width = pdfmetrics.stringWidth(value, 'Body', 6*mm)/mm
-wording(value,400-value_width,16.6,6,'Body',secondary,limit=98)
+positioning_width = pdfmetrics.stringWidth(positioning, 'Label', 6*mm)/mm
+wording(positioning,400-positioning_width,16.6,6,'Label',limit=160)
+value_width = pdfmetrics.stringWidth(value, 'Body', 5.4*mm)/mm
+wording(value,400-value_width,29,5.4,'Body',secondary,limit=98)
 
 # Four equally sized, complete desktop viewports. Extend the poster instead
 # of squeezing the workspaces into a fixed paper height.
