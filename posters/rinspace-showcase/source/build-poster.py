@@ -7,8 +7,8 @@ from fontTools import subset
 from fontTools.ttLib import TTFont as OpenTypeFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from PIL import Image
-from pypdf import PdfReader, PdfWriter
-from pypdf.generic import RectangleObject
+from pypdf import PdfReader, PdfWriter, Transformation
+from pypdf.generic import NameObject, RectangleObject
 import qrcode
 from reportlab.lib.colors import CMYKColor, HexColor, white
 from reportlab.lib.units import mm
@@ -59,9 +59,11 @@ for role, family, weight in [('Display','NotoSerifSC',640),('Label','NotoSansSC'
     static.save(filename)
     pdfmetrics.registerFont(TTFont(role,str(filename)))
 
-width,height,bleed=420,720,3
-footer_top=height-55
-product_bottom=footer_top-5
+width,height,bleed=600,900,3
+screen_width=500
+screen_left=(width-screen_width)/2
+footer_top=846
+product_bottom=842
 page=((width+bleed*2)*mm,(height+bleed*2)*mm)
 ink=HexColor('#152D40')
 secondary=HexColor('#38546B')
@@ -73,7 +75,7 @@ outline=HexColor('#365871')
 poster=canvas.Canvas(str(stage/'unboxed-product.pdf'),pagesize=page,initialFontName='Body',pageCompression=1)
 poster.setTitle('芥子环 · 一个环，两个世界。')
 poster.setAuthor('Rinspace')
-poster.setSubject('芥子环产品展示海报：以 Tag 为核心的长文社区，写作、阅读与分享，420 × 720 mm 竖版')
+poster.setSubject('芥子环产品展示海报：以 Tag 为核心的长文社区，写作、阅读与分享，600 × 900 mm 竖版')
 
 def x(mm_value): return (bleed+mm_value)*mm
 
@@ -125,38 +127,59 @@ def qr(payload,left,top,side):
 poster.setFillColor(paper)
 poster.rect(0,0,*page,stroke=0,fill=1)
 poster.setFillColor(navy)
-poster.rect(0,y(product_bottom),page[0],(product_bottom-46)*mm,stroke=0,fill=1)
+poster.rect(0,y(product_bottom),page[0],(product_bottom-52)*mm,stroke=0,fill=1)
 
-picture(str(assets/'rinspace-mark.png'),20,5,14,14,mask='auto')
-wording(brand,40,17,8,'Display')
-wording('Rinspace',69,16.6,5.2,'Body',secondary)
-wording(slogan,20,40,26,'Display',limit=380)
-positioning_width = pdfmetrics.stringWidth(positioning, 'Label', 6*mm)/mm
-wording(positioning,400-positioning_width,16.6,6,'Label',limit=160)
-value_width = pdfmetrics.stringWidth(value, 'Body', 5.4*mm)/mm
-wording(value,400-value_width,29,5.4,'Body',secondary,limit=98)
+picture(str(assets/'rinspace-mark.png'),50,7,18,18,mask='auto')
+wording(brand,75,21,9.5,'Display')
+wording('Rinspace',111,20.4,6,'Body',secondary)
+wording(slogan,50,47,28,'Display',limit=500)
+positioning_width = pdfmetrics.stringWidth(positioning, 'Label', 7*mm)/mm
+wording(positioning,550-positioning_width,20.4,7,'Label',limit=200)
+value_width = pdfmetrics.stringWidth(value, 'Body', 6*mm)/mm
+wording(value,550-value_width,36,6,'Body',secondary,limit=130)
 
-# Four equally sized, complete desktop viewports. Extend the poster instead
-# of squeezing the workspaces into a fixed paper height.
-top = 59
+# Four equal, undistorted desktop viewports fitted to the 60 x 90 cm format.
+top = 65
 for title, detail, filename, viewport_height in wide_views:
-    h = 380*viewport_height/1920
-    wording(title,20,top-4.5,7.5,'Label',white,limit=78)
-    wording(detail,100,top-4.5,5.6,'Body',muted,limit=300)
-    product_screen(assets/filename,20,top,380,h)
+    h = screen_width*viewport_height/1920
+    wording(title,screen_left,top-4.5,8.5,'Label',white,limit=95)
+    wording(detail,screen_left+100,top-4.5,6,'Body',muted,limit=400)
+    product_screen(assets/filename,screen_left,top,screen_width,h)
     last_screen_bottom = top+h
     top += h+15
 assert last_screen_bottom <= product_bottom, 'Product screens must not overlap the QR footer'
-for left,(action,info,target) in zip((24,218),links):
-    qr(target,left,footer_top,50)
-    wording(action,left+62,footer_top+18,7.2,'Label')
-    wording(info,left+62,footer_top+35,5.8,'Body',secondary)
+for center,(action,info,target) in zip((width/4,width*3/4),links):
+    label_width=max(pdfmetrics.stringWidth(action,'Label',8*mm),pdfmetrics.stringWidth(info,'Body',6.5*mm))/mm
+    left=center-(44+12+label_width)/2
+    qr(target,left,footer_top,44)
+    wording(action,left+56,footer_top+15,8,'Label')
+    wording(info,left+56,footer_top+32,6.5,'Body',secondary)
 
 poster.showPage()
 poster.save()
 writer=PdfWriter(clone_from=PdfReader(stage/'unboxed-product.pdf'))
+writer.pages[0].mediabox=RectangleObject((0,0,*page))
+writer.pages[0].cropbox=RectangleObject((0,0,*page))
 writer.pages[0].trimbox=RectangleObject((bleed*mm,bleed*mm,(width+bleed)*mm,(height+bleed)*mm))
 writer.pages[0].bleedbox=RectangleObject((0,0,*page))
+# The optional printer file keeps its 3 mm bleed outside the trim box.
+with (output/'rinspace-showcase-bleed.pdf').open('wb') as pdf:
+    writer.write(pdf)
+
+# The primary PDF itself is exactly 600 x 900 mm (2:3), including its MediaBox.
+writer=PdfWriter(clone_from=PdfReader(stage/'unboxed-product.pdf'))
+main=writer.pages[0]
+offset=bleed*mm
+main.add_transformation(Transformation().translate(-offset,-offset))
+box=RectangleObject((0,0,width*mm,height*mm))
+main.mediabox=box
+main.cropbox=RectangleObject(box)
+main.trimbox=RectangleObject(box)
+main.bleedbox=RectangleObject(box)
+for reference in main.get('/Annots',[]):
+    annotation=reference.get_object()
+    if '/Rect' in annotation:
+        annotation[NameObject('/Rect')]=RectangleObject([float(value)-offset for value in annotation['/Rect']])
 with (output/'rinspace-showcase-print.pdf').open('wb') as pdf:
     writer.write(pdf)
 
