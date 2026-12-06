@@ -1,6 +1,8 @@
 # 芥子环产品展示海报
 
-**一个环，两个世界。** 写作 · 阅读 · 分享
+**以 Tag 为核心的长文社区**
+
+一个环，两个世界。写作 · 阅读 · 分享
 
 [下载送印 PDF](rinspace-showcase-print.pdf) · [下载 300 dpi 高清 PNG](rinspace-showcase-300dpi.png) · [查看预览](rinspace-showcase-preview.png) · [打开芥子环](https://rinspace.com/)
 

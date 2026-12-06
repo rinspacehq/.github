@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-05T02:14:49.085582+00:00",
+  "checkedAt": "2026-12-06T11:30:25.383874+00:00",
   "layout": {
     "rows": [
       "outer world, full width",
@@ -65,8 +65,7 @@
   "originalLogoAndEditorScreenshotUnchanged": true,
   "qrDecodeCounts": {
     "preview": 2,
-    "print150": 2,
-    "print300QR": 2
+    "300dpi": 2
   },
   "originalQQCodePreserved": true,
   "realEditorCompileEvidencePreserved": true,
@@ -109,9 +108,9 @@
     "page": 1,
     "citationNavigationVerified": true
   },
-  "pdfSHA256": "6136eca3e34f2b587a9f0c23749c62da488f94f35a946aa4e045e198e639d241",
+  "pdfSHA256": "21fefcaa20f5b845029ab5c66e41cfe7970a328f62d129da1573de308f0353be",
   "rasterExport": {
-    "checkedAt": "2026-12-05T02:21:31.408189+00:00",
+    "checkedAt": "2026-12-06T11:30:25.383874+00:00",
     "file": "rinspace-showcase-300dpi.png",
     "format": "PNG",
     "pixels": [
@@ -128,12 +127,15 @@
     ],
     "includesBleed": true,
     "sourcePDF": "rinspace-showcase-print.pdf",
-    "sourcePDFSHA256": "6136eca3e34f2b587a9f0c23749c62da488f94f35a946aa4e045e198e639d241",
-    "sha256": "994609a2563234d5d83c24884cd78c21c2efb18253d9b882cbebf97c4d854104",
+    "sourcePDFSHA256": "21fefcaa20f5b845029ab5c66e41cfe7970a328f62d129da1573de308f0353be",
+    "sha256": "1f4d1750ef66e0e8c0570baaf51b5da097f903af66057b58bf10955d34308ed8",
     "qrDestinations": [
       "https://qm.qq.com/q/kAnUA5HYGc",
       "https://rinspace.com/"
     ],
     "command": "pdftoppm -r 300 -png -singlefile rinspace-showcase-print.pdf rinspace-showcase-300dpi"
-  }
+  },
+  "productPositioning": "以 Tag 为核心的长文社区",
+  "headerTextOnlyChange": true,
+  "posterBodyPixelIdentical": true
 }
